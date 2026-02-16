@@ -1,0 +1,61 @@
+[project]
+name = "xi.e2e"
+version = "0.1.0"
+description = "End-to-end tests for sovlium"
+authors = [
+    {name = "niqzart", email = "niqzart@gmail.com"},
+    {name = "xi.team", email = "xieffect@yandex.ru"},
+]
+readme = "README.md"
+requires-python = "~=3.13,<4.0"
+dynamic = ["dependencies"]
+
+[build-system]
+requires = ["poetry-core==2.2.1"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.dependencies]
+pytest = "^9.0.2"
+pytest-lazy-fixtures = "^1.1.4"
+allure-pytest = "^2.15.3"
+faker = "^40.4.0"
+polyfactory = "^3.2.0"
+pydantic-marshals = { extras = ["assert-contains"], version = "^0.3.14" }
+
+[tool.poetry.group.dev.dependencies]
+prek = "^0.2.30"
+ruff = "0.14.13"
+mypy = "^1.14.1"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN401", # Dynamically typed expressions (typing.Any)
+    "COM812", # Checks for the absence of trailing commas (done by ruff-formatter instead)
+    "D",  # Required documentation
+    "E501", # Line too long (done by ruff-formatter instead)
+    "FIX002", # Line contains TODO, consider resolving the issue
+    "ISC001", # Single line implicit string concatenation (done by ruff-formatter instead)
+    "N818", #  Exception name should be named with an Error suffix
+    "S101", # Use of `assert` detected
+    "S311", # Standard pseudo-random generators are not suitable for cryptographic purposes
+    "TD002", # Missing author in TODO
+    "TD003", # Missing issue link on the line following this TODO
+]
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+warn_redundant_casts = true
+disable_error_code = ["prop-decorator"]  # computed_field
+plugins = [
+    "pydantic.mypy"
+]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
